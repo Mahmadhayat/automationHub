@@ -412,29 +412,29 @@ const Marketplace = () => {
       </section>
 
       {/* Categories Showcase */}
-      <section className="py-16 bg-white">
+      <section className="py-12 md:py-16 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-2xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2 md:mb-4">
               Shop by Category
             </h2>
-            <p className="text-xl text-slate-600">Discover products across all categories</p>
+            <p className="text-lg md:text-xl text-slate-600">Discover products across all categories</p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-6">
             {categoryShowcase.map((category, index) => (
               <div key={index} className="group cursor-pointer">
-                <div className="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-lg">
+                <div className="relative overflow-hidden rounded-xl md:rounded-2xl aspect-square mb-2 md:mb-4 shadow-lg">
                   <img
                     src={category.image}
                     alt={category.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                   <div className={`absolute inset-0 bg-gradient-to-t ${category.color} opacity-80 group-hover:opacity-70 transition-opacity`}></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="absolute inset-0 flex items-center justify-center p-2">
                     <div className="text-center text-white">
-                      <h3 className="font-bold text-lg mb-1">{category.name}</h3>
-                      <p className="text-sm opacity-90">{category.count}</p>
+                      <h3 className="font-bold text-sm md:text-lg mb-1 leading-tight">{category.name}</h3>
+                      <p className="text-xs md:text-sm opacity-90">{category.count}</p>
                     </div>
                   </div>
                 </div>
