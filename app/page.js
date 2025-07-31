@@ -613,19 +613,19 @@ const Marketplace = () => {
       </section>
 
       {/* Category Filter */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center space-x-4 overflow-x-auto bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
-          <Filter className="h-5 w-5 text-blue-600 flex-shrink-0" />
+      <div className="container mx-auto px-4 py-6 md:py-8">
+        <div className="flex items-center space-x-3 md:space-x-4 overflow-x-auto bg-white/80 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-4 shadow-lg scrollbar-hide">
+          <Filter className="h-4 w-4 md:h-5 md:w-5 text-blue-600 flex-shrink-0" />
           {categories.map(category => (
             <Button
               key={category}
               variant={selectedCategory === category ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(category)}
-              className={selectedCategory === category 
-                ? "btn-primary whitespace-nowrap shadow-md"
-                : "border-blue-200 text-blue-600 hover:bg-blue-500 hover:text-white whitespace-nowrap shadow-md bg-white/80"
-              }
+              className={`${selectedCategory === category 
+                ? "btn-primary whitespace-nowrap shadow-md text-xs md:text-sm px-3 md:px-4"
+                : "border-blue-200 text-blue-600 hover:bg-blue-500 hover:text-white whitespace-nowrap shadow-md bg-white/80 text-xs md:text-sm px-3 md:px-4"
+              } flex-shrink-0`}
             >
               {category}
             </Button>
