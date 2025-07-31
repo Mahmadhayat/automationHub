@@ -1,45 +1,358 @@
 'use client'
 
-import { useEffect } from "react";
+import { useState, useEffect } from 'react'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import { Search, ShoppingCart, User, Star, Filter, Heart } from 'lucide-react'
+import AuthModal from '../components/AuthModal'
+import Cart from '../components/Cart'
+import SellerDashboard from '../components/SellerDashboard'
+import AdminDashboard from '../components/AdminDashboard'
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await fetch('/api/');
-      const data = await response.json();
-      console.log(data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Mock products data
+const mockProducts = [
+  {
+    id: '1',
+    name: 'Premium Wireless Headphones',
+    price: 299,
+    image: 'https://images.unsplash.com/photo-1688561808434-886a6dd97b8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    category: 'Electronics',
+    seller: 'TechStore Pro',
+    rating: 4.8,
+    reviews: 234,
+    description: 'High-quality wireless headphones with noise cancellation'
+  },
+  {
+    id: '2',
+    name: 'Organic Cotton T-Shirt',
+    price: 29,
+    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    category: 'Fashion',
+    seller: 'EcoFashion',
+    rating: 4.5,
+    reviews: 89,
+    description: 'Comfortable and sustainable organic cotton t-shirt'
+  },
+  {
+    id: '3',
+    name: 'Smart Fitness Watch',
+    price: 199,
+    image: 'https://images.unsplash.com/photo-1539278383962-a7774385fa02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    category: 'Electronics',
+    seller: 'FitTech Solutions',
+    rating: 4.7,
+    reviews: 156,
+    description: 'Advanced fitness tracking with heart rate monitoring'
+  },
+  {
+    id: '4',
+    name: 'Handcrafted Leather Bag',
+    price: 149,
+    image: 'https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    category: 'Fashion',
+    seller: 'Artisan Crafts',
+    rating: 4.9,
+    reviews: 67,
+    description: 'Beautifully crafted genuine leather handbag'
+  },
+  {
+    id: '5',
+    name: 'Home Coffee Maker',
+    price: 89,
+    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    category: 'Home',
+    seller: 'Kitchen Essentials',
+    rating: 4.3,
+    reviews: 123,
+    description: 'Brew perfect coffee at home with this premium coffee maker'
+  },
+  {
+    id: '6',
+    name: 'Gift Box Collection',
+    price: 59,
+    image: 'https://images.pexels.com/photos/1050244/pexels-photo-1050244.jpeg',
+    category: 'Gifts',
+    seller: 'Gift Paradise',
+    rating: 4.6,
+    reviews: 91,
+    description: 'Beautiful gift box collection for special occasions'
+  }
+]
+
+const Marketplace = () => {
+  const { user } = useAuth()
+  const { addToCart, getCartItemsCount, setIsOpen } = useCart()
+  const [showAuthModal, setShowAuthModal] = useState(false)
+  const [authType, setAuthType] = useState('login')
+  const [userType, setUserType] = useState('buyer')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [filteredProducts, setFilteredProducts] = useState(mockProducts)
+
+  const categories = ['All', 'Electronics', 'Fashion', 'Home', 'Gifts']
 
   useEffect(() => {
-    helloWorldApi();
-  }, []);
+    let filtered = mockProducts
+
+    if (searchTerm) {
+      filtered = filtered.filter(product =>
+        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.seller.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    }
+
+    if (selectedCategory !== 'All') {
+      filtered = filtered.filter(product => product.category === selectedCategory)
+    }
+
+    setFilteredProducts(filtered)
+  }, [searchTerm, selectedCategory])
+
+  const handleAuth = (type, role) => {
+    setAuthType(type)
+    setUserType(role)
+    setShowAuthModal(true)
+  }
+
+  // Redirect based on user role
+  if (user && user.role === 'seller') {
+    return <SellerDashboard />
+  }
+
+  if (user && user.role === 'admin') {
+    return <AdminDashboard />
+  }
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
+    <div className="min-h-screen bg-gradient-to-br from-cream to-tan">
+      {/* Header */}
+      <header className="bg-white shadow-lg border-b-4 border-primary">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <h1 className="text-3xl font-bold text-primary">MarketPlace</h1>
+              <Badge className="category-badge">Multi-Vendor</Badge>
+            </div>
+
+            <div className="flex-1 max-w-md mx-8">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-charcoal h-4 w-4" />
+                <Input
+                  placeholder="Search products or sellers..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 border-primary/20 focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setIsOpen(true)}
+                className="relative border-primary text-primary hover:bg-primary hover:text-white"
+              >
+                <ShoppingCart className="h-4 w-4 mr-2" />
+                Cart ({getCartItemsCount()})
+              </Button>
+
+              {user ? (
+                <div className="flex items-center space-x-2">
+                  <User className="h-4 w-4 text-primary" />
+                  <span className="text-charcoal font-medium">Hello, {user.name}</span>
+                </div>
+              ) : (
+                <div className="flex space-x-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleAuth('login', 'buyer')}
+                    className="border-primary text-primary hover:bg-primary hover:text-white"
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => handleAuth('signup', 'buyer')}
+                    className="bg-primary hover:bg-primary/90"
+                  >
+                    Join Now
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </header>
-    </div>
-  );
-};
 
-function App() {
-  return (
-    <div className="App">
-      <Home />
+      {/* Hero Section */}
+      <section className="gradient-bg py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-5xl font-bold text-primary mb-4">
+            Discover Amazing Products
+          </h2>
+          <p className="text-xl text-charcoal mb-8 max-w-2xl mx-auto">
+            Shop from thousands of sellers offering unique products with cash on delivery
+          </p>
+          
+          {!user && (
+            <div className="flex justify-center space-x-4 mb-8">
+              <Button
+                size="lg"
+                onClick={() => handleAuth('signup', 'buyer')}
+                className="bg-primary hover:bg-primary/90 text-white px-8 py-3"
+              >
+                Start Shopping
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => handleAuth('signup', 'seller')}
+                className="border-primary text-primary hover:bg-primary hover:text-white px-8 py-3"
+              >
+                Become a Seller
+              </Button>
+            </div>
+          )}
+
+          {/* Quick Role Access */}
+          <div className="flex justify-center space-x-4 text-sm">
+            <button
+              onClick={() => handleAuth('login', 'admin')}
+              className="text-charcoal hover:text-primary underline"
+            >
+              Admin Login
+            </button>
+            <span className="text-charcoal">|</span>
+            <button
+              onClick={() => handleAuth('login', 'seller')}
+              className="text-charcoal hover:text-primary underline"
+            >
+              Seller Login
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Category Filter */}
+      <div className="container mx-auto px-4 py-6">
+        <div className="flex items-center space-x-4 overflow-x-auto">
+          <Filter className="h-5 w-5 text-charcoal flex-shrink-0" />
+          {categories.map(category => (
+            <Button
+              key={category}
+              variant={selectedCategory === category ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedCategory(category)}
+              className={selectedCategory === category 
+                ? "bg-primary hover:bg-primary/90 whitespace-nowrap"
+                : "border-primary text-primary hover:bg-primary hover:text-white whitespace-nowrap"
+              }
+            >
+              {category}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Products Grid */}
+      <main className="container mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProducts.map(product => (
+            <Card key={product.id} className="product-card-hover bg-white border-primary/20">
+              <CardHeader className="p-0">
+                <div className="relative">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-48 object-cover rounded-t-lg"
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="absolute top-2 right-2 bg-white/90 hover:bg-white border-none"
+                  >
+                    <Heart className="h-4 w-4" />
+                  </Button>
+                </div>
+              </CardHeader>
+              
+              <CardContent className="p-4">
+                <div className="flex items-start justify-between mb-2">
+                  <CardTitle className="text-lg font-semibold text-charcoal line-clamp-1">
+                    {product.name}
+                  </CardTitle>
+                  <Badge variant="secondary" className="text-xs">
+                    {product.category}
+                  </Badge>
+                </div>
+                
+                <p className="text-sm text-charcoal/70 mb-2 line-clamp-2">
+                  {product.description}
+                </p>
+                
+                <div className="flex items-center mb-2">
+                  <div className="flex items-center">
+                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <span className="text-sm text-charcoal ml-1">
+                      {product.rating} ({product.reviews} reviews)
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="text-sm text-charcoal/70 mb-3">
+                  Sold by: <span className="font-medium text-primary">{product.seller}</span>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-primary">
+                    ${product.price}
+                  </span>
+                  <Badge variant="outline" className="text-xs border-green-500 text-green-600">
+                    Cash on Delivery
+                  </Badge>
+                </div>
+              </CardContent>
+              
+              <CardFooter className="p-4 pt-0">
+                <Button
+                  onClick={() => addToCart(product)}
+                  className="w-full bg-primary hover:bg-primary/90"
+                >
+                  <ShoppingCart className="h-4 w-4 mr-2" />
+                  Add to Cart
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+        
+        {filteredProducts.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-charcoal text-lg">No products found matching your criteria.</p>
+          </div>
+        )}
+      </main>
+
+      {/* Auth Modal */}
+      {showAuthModal && (
+        <AuthModal
+          isOpen={showAuthModal}
+          onClose={() => setShowAuthModal(false)}
+          type={authType}
+          userType={userType}
+        />
+      )}
+
+      {/* Cart Sidebar */}
+      <Cart />
     </div>
-  );
+  )
 }
 
-export default App;
+export default Marketplace
