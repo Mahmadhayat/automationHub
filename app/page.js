@@ -330,10 +330,10 @@ const Marketplace = () => {
                   </Button>
                   <Button
                     size="sm"
-                    onClick={() => handleAuth('signup', 'buyer')}
+                    onClick={() => handleAuth('signup', 'seller')}
                     className="btn-primary shadow-lg"
                   >
-                    Join Now
+                    Become Seller
                   </Button>
                 </div>
               )}
