@@ -13,73 +13,223 @@ import Cart from '../components/Cart'
 import SellerDashboard from '../components/SellerDashboard'
 import AdminDashboard from '../components/AdminDashboard'
 
-// Mock products data
+// Mock products data with more variety
 const mockProducts = [
   {
     id: '1',
     name: 'Premium Wireless Headphones',
     price: 299,
+    originalPrice: 399,
     image: 'https://images.unsplash.com/photo-1688561808434-886a6dd97b8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
     category: 'Electronics',
     seller: 'TechStore Pro',
     rating: 4.8,
-    reviews: 234,
-    description: 'High-quality wireless headphones with noise cancellation'
+    reviews: 2340,
+    description: 'High-quality wireless headphones with noise cancellation',
+    isFeatured: true,
+    isTopSeller: true,
+    discount: 25,
+    inStock: true,
+    fastDelivery: true
   },
   {
     id: '2',
     name: 'Organic Cotton T-Shirt',
     price: 29,
+    originalPrice: 39,
     image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
     category: 'Fashion',
     seller: 'EcoFashion',
     rating: 4.5,
-    reviews: 89,
-    description: 'Comfortable and sustainable organic cotton t-shirt'
+    reviews: 890,
+    description: 'Comfortable and sustainable organic cotton t-shirt',
+    isFeatured: false,
+    isTopSeller: true,
+    discount: 23,
+    inStock: true,
+    fastDelivery: true
   },
   {
     id: '3',
     name: 'Smart Fitness Watch',
     price: 199,
+    originalPrice: 249,
     image: 'https://images.unsplash.com/photo-1539278383962-a7774385fa02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
     category: 'Electronics',
     seller: 'FitTech Solutions',
     rating: 4.7,
-    reviews: 156,
-    description: 'Advanced fitness tracking with heart rate monitoring'
+    reviews: 1560,
+    description: 'Advanced fitness tracking with heart rate monitoring',
+    isFeatured: true,
+    isTopSeller: false,
+    discount: 20,
+    inStock: true,
+    fastDelivery: false
   },
   {
     id: '4',
     name: 'Handcrafted Leather Bag',
     price: 149,
+    originalPrice: 199,
     image: 'https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
     category: 'Fashion',
     seller: 'Artisan Crafts',
     rating: 4.9,
-    reviews: 67,
-    description: 'Beautifully crafted genuine leather handbag'
+    reviews: 670,
+    description: 'Beautifully crafted genuine leather handbag',
+    isFeatured: false,
+    isTopSeller: true,
+    discount: 25,
+    inStock: true,
+    fastDelivery: true
   },
   {
     id: '5',
     name: 'Home Coffee Maker',
     price: 89,
+    originalPrice: 129,
     image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
-    category: 'Home',
+    category: 'Home & Kitchen',
     seller: 'Kitchen Essentials',
     rating: 4.3,
-    reviews: 123,
-    description: 'Brew perfect coffee at home with this premium coffee maker'
+    reviews: 1230,
+    description: 'Brew perfect coffee at home with this premium coffee maker',
+    isFeatured: true,
+    isTopSeller: false,
+    discount: 31,
+    inStock: true,
+    fastDelivery: true
   },
   {
     id: '6',
     name: 'Gift Box Collection',
     price: 59,
+    originalPrice: 79,
     image: 'https://images.pexels.com/photos/1050244/pexels-photo-1050244.jpeg',
     category: 'Gifts',
     seller: 'Gift Paradise',
     rating: 4.6,
-    reviews: 91,
-    description: 'Beautiful gift box collection for special occasions'
+    reviews: 910,
+    description: 'Beautiful gift box collection for special occasions',
+    isFeatured: false,
+    isTopSeller: false,
+    discount: 25,
+    inStock: true,
+    fastDelivery: false
+  },
+  {
+    id: '7',
+    name: 'Gaming Mechanical Keyboard',
+    price: 129,
+    originalPrice: 179,
+    image: 'https://images.unsplash.com/photo-1688561808434-886a6dd97b8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    category: 'Electronics',
+    seller: 'GameTech Pro',
+    rating: 4.7,
+    reviews: 2100,
+    description: 'RGB mechanical keyboard for professional gaming',
+    isFeatured: true,
+    isTopSeller: true,
+    discount: 28,
+    inStock: false,
+    fastDelivery: true
+  },
+  {
+    id: '8',
+    name: 'Wireless Phone Charger',
+    price: 39,
+    originalPrice: 59,
+    image: 'https://images.unsplash.com/photo-1539278383962-a7774385fa02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    category: 'Electronics',
+    seller: 'TechStore Pro',
+    rating: 4.4,
+    reviews: 890,
+    description: 'Fast wireless charging for all compatible devices',
+    isFeatured: false,
+    isTopSeller: true,
+    discount: 34,
+    inStock: true,
+    fastDelivery: true
+  }
+]
+
+// Mock categories with images
+const categoryShowcase = [
+  {
+    name: 'Electronics',
+    image: 'https://images.unsplash.com/photo-1688561808434-886a6dd97b8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    count: '2.5k+ items',
+    color: 'from-blue-500 to-blue-600'
+  },
+  {
+    name: 'Fashion',
+    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    count: '1.8k+ items',
+    color: 'from-pink-500 to-rose-600'
+  },
+  {
+    name: 'Home & Kitchen',
+    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    count: '3.2k+ items',
+    color: 'from-green-500 to-emerald-600'
+  },
+  {
+    name: 'Sports & Fitness',
+    image: 'https://images.unsplash.com/photo-1539278383962-a7774385fa02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    count: '900+ items',
+    color: 'from-orange-500 to-amber-600'
+  },
+  {
+    name: 'Books & Media',
+    image: 'https://images.pexels.com/photos/1050244/pexels-photo-1050244.jpeg',
+    count: '1.5k+ items',
+    color: 'from-purple-500 to-violet-600'
+  },
+  {
+    name: 'Automotive',
+    image: 'https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    count: '650+ items',
+    color: 'from-gray-500 to-slate-600'
+  }
+]
+
+// Top sellers data
+const topSellers = [
+  {
+    id: 'seller1',
+    name: 'TechStore Pro',
+    image: 'https://images.unsplash.com/photo-1688561808434-886a6dd97b8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    rating: 4.9,
+    products: 450,
+    verified: true,
+    description: 'Premium Electronics & Gadgets'
+  },
+  {
+    id: 'seller2',
+    name: 'EcoFashion',
+    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    rating: 4.8,
+    products: 320,
+    verified: true,
+    description: 'Sustainable Fashion & Clothing'
+  },
+  {
+    id: 'seller3',
+    name: 'Kitchen Essentials',
+    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzaG9wcGluZ3xlbnwwfHx8fDE3NTM4OTA1Njl8MA&ixlib=rb-4.1.0&q=85',
+    rating: 4.7,
+    products: 280,
+    verified: true,
+    description: 'Home & Kitchen Appliances'
+  },
+  {
+    id: 'seller4',
+    name: 'Artisan Crafts',
+    image: 'https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxlY29tbWVyY2V8ZW58MHx8fHwxNzUzOTUxNTAyfDA&ixlib=rb-4.1.0&q=85',
+    rating: 4.9,
+    products: 180,
+    verified: true,
+    description: 'Handmade & Artisan Products'
   }
 ]
 
