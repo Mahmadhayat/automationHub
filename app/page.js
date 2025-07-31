@@ -243,7 +243,7 @@ const Marketplace = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [filteredProducts, setFilteredProducts] = useState(mockProducts)
 
-  const categories = ['All', 'Electronics', 'Fashion', 'Home', 'Gifts']
+  const categories = ['All', 'Electronics', 'Fashion', 'Home & Kitchen', 'Sports & Fitness', 'Books & Media', 'Automotive', 'Health & Beauty', 'Toys & Games', 'Gifts']
 
   useEffect(() => {
     let filtered = mockProducts
