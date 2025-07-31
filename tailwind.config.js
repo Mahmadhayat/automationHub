@@ -9,11 +9,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Custom e-commerce color scheme
-        'cream': '#d7cec7',
-        'charcoal': '#565656', 
-        'burgundy': '#76323f',
-        'tan': '#c09f80',
+        // Modern e-commerce color scheme
+        'brand-blue': '#3B82F6',
+        'brand-green': '#10B981', 
+        'brand-purple': '#8B5CF6',
+        'brand-orange': '#F59E0B',
+        'slate-dark': '#1E293B',
+        'slate-light': '#F1F5F9',
         
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -21,24 +23,24 @@ module.exports = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#76323f",
+          DEFAULT: "#3B82F6",
           foreground: "#ffffff",
         },
         secondary: {
-          DEFAULT: "#d7cec7",
-          foreground: "#565656",
+          DEFAULT: "#F1F5F9",
+          foreground: "#1E293B",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "#c09f80",
-          foreground: "#565656",
+          DEFAULT: "#F8FAFC",
+          foreground: "#64748B",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "#10B981",
+          foreground: "#ffffff",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
