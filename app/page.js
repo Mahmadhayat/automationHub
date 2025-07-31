@@ -362,22 +362,22 @@ const Marketplace = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="hero-gradient py-20 relative overflow-hidden">
+      <section className="hero-gradient py-12 md:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent mb-6">
+          <h2 className="text-3xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent mb-4 md:mb-6 leading-tight">
             Discover Amazing Products
           </h2>
-          <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed px-4">
             Shop from thousands of verified sellers offering unique products with secure cash on delivery
           </p>
           
           {!user && (
-            <div className="flex justify-center space-x-4 mb-8">
+            <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4 mb-6 md:mb-8 px-4">
               <Button
                 size="lg"
                 onClick={() => handleAuth('signup', 'buyer')}
-                className="btn-primary text-white px-8 py-4 text-lg font-semibold shadow-xl"
+                className="btn-primary text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-semibold shadow-xl w-full sm:w-auto"
               >
                 Start Shopping
               </Button>
@@ -385,7 +385,7 @@ const Marketplace = () => {
                 variant="outline"
                 size="lg"
                 onClick={() => handleAuth('signup', 'seller')}
-                className="border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white px-8 py-4 text-lg font-semibold shadow-xl bg-white/80 backdrop-blur-sm"
+                className="border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-semibold shadow-xl bg-white/80 backdrop-blur-sm w-full sm:w-auto"
               >
                 Become a Seller
               </Button>
@@ -393,7 +393,7 @@ const Marketplace = () => {
           )}
 
           {/* Quick Role Access */}
-          <div className="flex justify-center space-x-6 text-sm">
+          <div className="flex justify-center space-x-4 md:space-x-6 text-sm">
             <button
               onClick={() => handleAuth('login', 'admin')}
               className="text-slate-500 hover:text-blue-600 underline transition-colors"
