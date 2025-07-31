@@ -58,29 +58,63 @@
   }
 }
 
-/* Custom styles for e-commerce */
+/* Custom styles for modern e-commerce */
 .gradient-bg {
-  background: linear-gradient(135deg, #d7cec7 0%, #c09f80 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #10B981 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
 }
 
 .product-card-hover {
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #E2E8F0;
 }
 
 .product-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(118, 50, 63, 0.15);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+  border-color: #3B82F6;
 }
 
 .category-badge {
-  background: linear-gradient(45deg, #76323f, #c09f80);
+  background: linear-gradient(45deg, #3B82F6, #8B5CF6);
   color: white;
 }
 
 .seller-dashboard-bg {
-  background: linear-gradient(45deg, #d7cec7 0%, #c09f80 50%, #76323f 100%);
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 50%, #F0F9FF 100%);
 }
 
 .admin-dashboard-bg {
-  background: linear-gradient(135deg, #565656 0%, #76323f 100%);
+  background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #475569 100%);
+}
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #3B82F6, #1E40AF);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #1E40AF, #1D4ED8);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+}
+
+.stats-card {
+  background: white;
+  border: 1px solid #E2E8F0;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  border-color: #3B82F6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
