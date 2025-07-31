@@ -392,6 +392,207 @@ const Marketplace = () => {
         </div>
       </section>
 
+      {/* Categories Showcase */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              Shop by Category
+            </h2>
+            <p className="text-xl text-slate-600">Discover products across all categories</p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {categoryShowcase.map((category, index) => (
+              <div key={index} className="group cursor-pointer">
+                <div className="relative overflow-hidden rounded-2xl aspect-square mb-4 shadow-lg">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${category.color} opacity-80 group-hover:opacity-70 transition-opacity`}></div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center text-white">
+                      <h3 className="font-bold text-lg mb-1">{category.name}</h3>
+                      <p className="text-sm opacity-90">{category.count}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
+                Featured Products
+              </h2>
+              <p className="text-xl text-slate-600">Hand-picked products just for you</p>
+            </div>
+            <Button variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white">
+              View All
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {mockProducts.filter(p => p.isFeatured).map(product => (
+              <Card key={product.id} className="product-card-hover bg-white/90 backdrop-blur-sm shadow-lg">
+                <CardHeader className="p-0">
+                  <div className="relative overflow-hidden rounded-t-xl">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-48 object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                    {product.discount && (
+                      <Badge className="absolute top-3 left-3 bg-red-500 text-white shadow-lg">
+                        -{product.discount}%
+                      </Badge>
+                    )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="absolute top-3 right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm"
+                    >
+                      <Heart className="h-4 w-4 text-red-400" />
+                    </Button>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="p-4">
+                  <CardTitle className="text-lg font-bold text-slate-800 mb-2 line-clamp-1">
+                    {product.name}
+                  </CardTitle>
+                  
+                  <div className="flex items-center mb-2">
+                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <span className="text-sm text-slate-600 ml-1 font-medium">
+                      {product.rating} ({product.reviews})
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <span className="text-2xl font-bold text-blue-600">
+                        ${product.price}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="text-sm text-slate-400 line-through">
+                          ${product.originalPrice}
+                        </span>
+                      )}
+                    </div>
+                    {product.fastDelivery && (
+                      <Badge variant="outline" className="border-green-500 text-green-600 text-xs">
+                        Fast Delivery
+                      </Badge>
+                    )}
+                  </div>
+                </CardContent>
+                
+                <CardFooter className="p-4 pt-0">
+                  <Button
+                    onClick={() => addToCart(product)}
+                    className="w-full btn-primary text-white font-semibold"
+                    disabled={!product.inStock}
+                  >
+                    <ShoppingCart className="h-4 w-4 mr-2" />
+                    {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Top Sellers */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              Top Sellers
+            </h2>
+            <p className="text-xl text-slate-600">Shop from our verified top-rated sellers</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {topSellers.map(seller => (
+              <Card key={seller.id} className="product-card-hover bg-white shadow-lg text-center">
+                <CardContent className="p-6">
+                  <div className="relative w-20 h-20 mx-auto mb-4">
+                    <img
+                      src={seller.image}
+                      alt={seller.name}
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                    {seller.verified && (
+                      <div className="absolute -bottom-1 -right-1 bg-blue-500 text-white rounded-full p-1">
+                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <h3 className="text-lg font-bold text-slate-800 mb-1">{seller.name}</h3>
+                  <p className="text-sm text-slate-600 mb-3">{seller.description}</p>
+                  
+                  <div className="flex items-center justify-center mb-2">
+                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <span className="text-sm font-medium ml-1">{seller.rating}</span>
+                  </div>
+                  
+                  <p className="text-sm text-slate-500">{seller.products} products</p>
+                </CardContent>
+                
+                <CardFooter className="p-4 pt-0">
+                  <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white">
+                    Visit Store
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Today's Deals */}
+      <section className="py-16 bg-gradient-to-r from-red-500 to-pink-600 text-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">Today's Hot Deals</h2>
+            <p className="text-xl opacity-90">Limited time offers - Don't miss out!</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+              <div className="text-6xl font-bold mb-2">25%</div>
+              <div className="text-xl font-semibold mb-2">OFF</div>
+              <div className="text-sm opacity-80">Electronics & Gadgets</div>
+            </div>
+            
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+              <div className="text-6xl font-bold mb-2">FREE</div>
+              <div className="text-xl font-semibold mb-2">SHIPPING</div>
+              <div className="text-sm opacity-80">Orders above $99</div>
+            </div>
+            
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+              <div className="text-6xl font-bold mb-2">30%</div>
+              <div className="text-xl font-semibold mb-2">OFF</div>
+              <div className="text-sm opacity-80">Fashion & Clothing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Category Filter */}
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center space-x-4 overflow-x-auto bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
