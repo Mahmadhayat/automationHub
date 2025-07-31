@@ -1,15 +1,21 @@
 import './globals.css'
+import { AuthProvider } from '../context/AuthContext'
+import { CartProvider } from '../context/CartContext'
 
 export const metadata = {
-  title: 'Next.js MongoDB Template',
-  description: 'A simple template with App Router, MongoDB, and shadcn/ui',
+  title: 'MarketPlace - Multi-Vendor E-commerce',
+  description: 'A comprehensive multi-vendor e-commerce platform with seller dashboard and admin panel',
 }
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        {children}
+        <AuthProvider>
+          <CartProvider>
+            {children}
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   )
