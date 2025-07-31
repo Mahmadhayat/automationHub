@@ -128,24 +128,26 @@ const Marketplace = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cream to-tan">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <header className="bg-white shadow-lg border-b-4 border-primary">
+      <header className="glass-effect shadow-xl border-b border-blue-200/50 sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <h1 className="text-3xl font-bold text-primary">MarketPlace</h1>
-              <Badge className="category-badge">Multi-Vendor</Badge>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                MarketPlace
+              </h1>
+              <Badge className="category-badge shadow-lg">Multi-Vendor</Badge>
             </div>
 
             <div className="flex-1 max-w-md mx-8">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-charcoal h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
                 <Input
                   placeholder="Search products or sellers..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 border-primary/20 focus:border-primary"
+                  className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg"
                 />
               </div>
             </div>
@@ -155,16 +157,16 @@ const Marketplace = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsOpen(true)}
-                className="relative border-primary text-primary hover:bg-primary hover:text-white"
+                className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
               >
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 Cart ({getCartItemsCount()})
               </Button>
 
               {user ? (
-                <div className="flex items-center space-x-2">
-                  <User className="h-4 w-4 text-primary" />
-                  <span className="text-charcoal font-medium">Hello, {user.name}</span>
+                <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg">
+                  <User className="h-4 w-4 text-blue-600" />
+                  <span className="text-slate-700 font-medium">Hello, {user.name}</span>
                 </div>
               ) : (
                 <div className="flex space-x-2">
@@ -172,14 +174,14 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     onClick={() => handleAuth('login', 'buyer')}
-                    className="border-primary text-primary hover:bg-primary hover:text-white"
+                    className="border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
                   >
                     Login
                   </Button>
                   <Button
                     size="sm"
                     onClick={() => handleAuth('signup', 'buyer')}
-                    className="bg-primary hover:bg-primary/90"
+                    className="btn-primary shadow-lg"
                   >
                     Join Now
                   </Button>
@@ -191,13 +193,14 @@ const Marketplace = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="gradient-bg py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-5xl font-bold text-primary mb-4">
+      <section className="hero-gradient py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent mb-6">
             Discover Amazing Products
           </h2>
-          <p className="text-xl text-charcoal mb-8 max-w-2xl mx-auto">
-            Shop from thousands of sellers offering unique products with cash on delivery
+          <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Shop from thousands of verified sellers offering unique products with secure cash on delivery
           </p>
           
           {!user && (
@@ -205,7 +208,7 @@ const Marketplace = () => {
               <Button
                 size="lg"
                 onClick={() => handleAuth('signup', 'buyer')}
-                className="bg-primary hover:bg-primary/90 text-white px-8 py-3"
+                className="btn-primary text-white px-8 py-4 text-lg font-semibold shadow-xl"
               >
                 Start Shopping
               </Button>
@@ -213,7 +216,7 @@ const Marketplace = () => {
                 variant="outline"
                 size="lg"
                 onClick={() => handleAuth('signup', 'seller')}
-                className="border-primary text-primary hover:bg-primary hover:text-white px-8 py-3"
+                className="border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white px-8 py-4 text-lg font-semibold shadow-xl bg-white/80 backdrop-blur-sm"
               >
                 Become a Seller
               </Button>
@@ -221,17 +224,17 @@ const Marketplace = () => {
           )}
 
           {/* Quick Role Access */}
-          <div className="flex justify-center space-x-4 text-sm">
+          <div className="flex justify-center space-x-6 text-sm">
             <button
               onClick={() => handleAuth('login', 'admin')}
-              className="text-charcoal hover:text-primary underline"
+              className="text-slate-500 hover:text-blue-600 underline transition-colors"
             >
               Admin Login
             </button>
-            <span className="text-charcoal">|</span>
+            <span className="text-slate-300">|</span>
             <button
               onClick={() => handleAuth('login', 'seller')}
-              className="text-charcoal hover:text-primary underline"
+              className="text-slate-500 hover:text-blue-600 underline transition-colors"
             >
               Seller Login
             </button>
