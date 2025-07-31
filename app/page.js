@@ -336,8 +336,14 @@ const Marketplace = () => {
         </div>
         
         {filteredProducts.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-charcoal text-lg">No products found matching your criteria.</p>
+          <div className="text-center py-16">
+            <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 shadow-xl max-w-md mx-auto">
+              <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Search className="h-10 w-10 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-800 mb-2">No products found</h3>
+              <p className="text-slate-600">Try adjusting your search or filters to find what you're looking for.</p>
+            </div>
           </div>
         )}
       </main>
