@@ -634,8 +634,8 @@ const Marketplace = () => {
       </div>
 
       {/* Products Grid */}
-      <main className="container mx-auto px-4 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <main className="container mx-auto px-4 pb-8 md:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {filteredProducts.map(product => (
             <Card key={product.id} className="product-card-hover bg-white/90 backdrop-blur-sm shadow-lg">
               <CardHeader className="p-0">
@@ -643,25 +643,25 @@ const Marketplace = () => {
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-56 object-cover transition-transform duration-300 hover:scale-105"
+                    className="w-full h-48 md:h-56 object-cover transition-transform duration-300 hover:scale-105"
                   />
                   <Button
                     variant="outline"
                     size="sm"
-                    className="absolute top-3 right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm"
+                    className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                   >
-                    <Heart className="h-4 w-4 text-red-400" />
+                    <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
-                  <div className="absolute bottom-3 left-3">
-                    <Badge variant="secondary" className="bg-white/90 text-slate-700 shadow-md">
+                  <div className="absolute bottom-2 md:bottom-3 left-2 md:left-3">
+                    <Badge variant="secondary" className="bg-white/90 text-slate-700 shadow-md text-xs">
                       {product.category}
                     </Badge>
                   </div>
                 </div>
               </CardHeader>
               
-              <CardContent className="p-6">
-                <CardTitle className="text-xl font-bold text-slate-800 mb-2 line-clamp-1">
+              <CardContent className="p-4 md:p-6">
+                <CardTitle className="text-lg md:text-xl font-bold text-slate-800 mb-2 line-clamp-1">
                   {product.name}
                 </CardTitle>
                 
@@ -671,34 +671,42 @@ const Marketplace = () => {
                 
                 <div className="flex items-center mb-3">
                   <div className="flex items-center">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm text-slate-600 ml-1 font-medium">
+                    <Star className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" />
+                    <span className="text-xs md:text-sm text-slate-600 ml-1 font-medium">
                       {product.rating} ({product.reviews} reviews)
                     </span>
                   </div>
                 </div>
                 
-                <div className="text-sm text-slate-500 mb-4">
+                <div className="text-xs md:text-sm text-slate-500 mb-4">
                   Sold by: <span className="font-semibold text-blue-600">{product.seller}</span>
                 </div>
                 
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    ${product.price}
-                  </span>
-                  <Badge variant="outline" className="border-emerald-500 text-emerald-600 bg-emerald-50">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                      ${product.price}
+                    </span>
+                    {product.originalPrice && (
+                      <span className="text-xs md:text-sm text-slate-400 line-through">
+                        ${product.originalPrice}
+                      </span>
+                    )}
+                  </div>
+                  <Badge variant="outline" className="border-emerald-500 text-emerald-600 bg-emerald-50 text-xs">
                     Cash on Delivery
                   </Badge>
                 </div>
               </CardContent>
               
-              <CardFooter className="p-6 pt-0">
+              <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
                   onClick={() => addToCart(product)}
-                  className="w-full btn-primary text-white font-semibold"
+                  className="w-full btn-primary text-white font-semibold text-sm md:text-base"
+                  disabled={!product.inStock}
                 >
-                  <ShoppingCart className="h-4 w-4 mr-2" />
-                  Add to Cart
+                  <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-2" />
+                  {product.inStock ? 'Add to Cart' : 'Out of Stock'}
                 </Button>
               </CardFooter>
             </Card>
