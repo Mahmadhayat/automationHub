@@ -281,17 +281,19 @@ const Marketplace = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
       <header className="glass-effect shadow-xl border-b border-blue-200/50 sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-3 md:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            {/* Logo and Brand */}
+            <div className="flex items-center space-x-2 md:space-x-4">
+              <h1 className="text-xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 MarketPlace
               </h1>
-              <Badge className="category-badge shadow-lg">Multi-Vendor</Badge>
+              <Badge className="category-badge shadow-lg text-xs md:text-sm">Multi-Vendor</Badge>
             </div>
 
-            <div className="flex-1 max-w-md mx-8">
-              <div className="relative">
+            {/* Search Bar - Hidden on small screens, shown on md+ */}
+            <div className="hidden md:flex flex-1 max-w-md mx-8">
+              <div className="relative w-full">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
                 <Input
                   placeholder="Search products or sellers..."
@@ -302,41 +304,58 @@ const Marketplace = () => {
               </div>
             </div>
 
-            <div className="flex items-center space-x-4">
+            {/* Action Buttons */}
+            <div className="flex items-center space-x-2 md:space-x-4">
+              {/* Cart Button */}
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setIsOpen(true)}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
               >
-                <ShoppingCart className="h-4 w-4 mr-2" />
-                Cart ({getCartItemsCount()})
+                <ShoppingCart className="h-4 w-4 md:mr-2" />
+                <span className="hidden sm:inline">Cart</span> ({getCartItemsCount()})
               </Button>
 
               {user ? (
-                <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg">
+                <div className="hidden md:flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg">
                   <User className="h-4 w-4 text-blue-600" />
-                  <span className="text-slate-700 font-medium">Hello, {user.name}</span>
+                  <span className="text-slate-700 font-medium">{user.name}</span>
                 </div>
               ) : (
-                <div className="flex space-x-2">
+                <div className="flex space-x-1 md:space-x-2">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => handleAuth('login', 'buyer')}
-                    className="border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
+                    className="border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm px-2 md:px-3"
                   >
-                    Login
+                    <span className="hidden sm:inline">Login</span>
+                    <span className="sm:hidden">In</span>
                   </Button>
                   <Button
                     size="sm"
                     onClick={() => handleAuth('signup', 'seller')}
-                    className="btn-primary shadow-lg"
+                    className="btn-primary shadow-lg px-2 md:px-3 text-xs md:text-sm"
                   >
-                    Become Seller
+                    <span className="hidden sm:inline">Become Seller</span>
+                    <span className="sm:hidden">Sell</span>
                   </Button>
                 </div>
               )}
+            </div>
+          </div>
+          
+          {/* Mobile Search Bar */}
+          <div className="md:hidden mt-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
+              <Input
+                placeholder="Search products or sellers..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg w-full"
+              />
             </div>
           </div>
         </div>
