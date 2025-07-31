@@ -243,9 +243,9 @@ const Marketplace = () => {
       </section>
 
       {/* Category Filter */}
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex items-center space-x-4 overflow-x-auto">
-          <Filter className="h-5 w-5 text-charcoal flex-shrink-0" />
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex items-center space-x-4 overflow-x-auto bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+          <Filter className="h-5 w-5 text-blue-600 flex-shrink-0" />
           {categories.map(category => (
             <Button
               key={category}
@@ -253,8 +253,8 @@ const Marketplace = () => {
               size="sm"
               onClick={() => setSelectedCategory(category)}
               className={selectedCategory === category 
-                ? "bg-primary hover:bg-primary/90 whitespace-nowrap"
-                : "border-primary text-primary hover:bg-primary hover:text-white whitespace-nowrap"
+                ? "btn-primary whitespace-nowrap shadow-md"
+                : "border-blue-200 text-blue-600 hover:bg-blue-500 hover:text-white whitespace-nowrap shadow-md bg-white/80"
               }
             >
               {category}
@@ -264,68 +264,68 @@ const Marketplace = () => {
       </div>
 
       {/* Products Grid */}
-      <main className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <main className="container mx-auto px-4 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map(product => (
-            <Card key={product.id} className="product-card-hover bg-white border-primary/20">
+            <Card key={product.id} className="product-card-hover bg-white/90 backdrop-blur-sm shadow-lg">
               <CardHeader className="p-0">
-                <div className="relative">
+                <div className="relative overflow-hidden rounded-t-xl">
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-48 object-cover rounded-t-lg"
+                    className="w-full h-56 object-cover transition-transform duration-300 hover:scale-105"
                   />
                   <Button
                     variant="outline"
                     size="sm"
-                    className="absolute top-2 right-2 bg-white/90 hover:bg-white border-none"
+                    className="absolute top-3 right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm"
                   >
-                    <Heart className="h-4 w-4" />
+                    <Heart className="h-4 w-4 text-red-400" />
                   </Button>
+                  <div className="absolute bottom-3 left-3">
+                    <Badge variant="secondary" className="bg-white/90 text-slate-700 shadow-md">
+                      {product.category}
+                    </Badge>
+                  </div>
                 </div>
               </CardHeader>
               
-              <CardContent className="p-4">
-                <div className="flex items-start justify-between mb-2">
-                  <CardTitle className="text-lg font-semibold text-charcoal line-clamp-1">
-                    {product.name}
-                  </CardTitle>
-                  <Badge variant="secondary" className="text-xs">
-                    {product.category}
-                  </Badge>
-                </div>
+              <CardContent className="p-6">
+                <CardTitle className="text-xl font-bold text-slate-800 mb-2 line-clamp-1">
+                  {product.name}
+                </CardTitle>
                 
-                <p className="text-sm text-charcoal/70 mb-2 line-clamp-2">
+                <p className="text-sm text-slate-600 mb-3 line-clamp-2 leading-relaxed">
                   {product.description}
                 </p>
                 
-                <div className="flex items-center mb-2">
+                <div className="flex items-center mb-3">
                   <div className="flex items-center">
                     <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm text-charcoal ml-1">
+                    <span className="text-sm text-slate-600 ml-1 font-medium">
                       {product.rating} ({product.reviews} reviews)
                     </span>
                   </div>
                 </div>
                 
-                <div className="text-sm text-charcoal/70 mb-3">
-                  Sold by: <span className="font-medium text-primary">{product.seller}</span>
+                <div className="text-sm text-slate-500 mb-4">
+                  Sold by: <span className="font-semibold text-blue-600">{product.seller}</span>
                 </div>
                 
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                     ${product.price}
                   </span>
-                  <Badge variant="outline" className="text-xs border-green-500 text-green-600">
+                  <Badge variant="outline" className="border-emerald-500 text-emerald-600 bg-emerald-50">
                     Cash on Delivery
                   </Badge>
                 </div>
               </CardContent>
               
-              <CardFooter className="p-4 pt-0">
+              <CardFooter className="p-6 pt-0">
                 <Button
                   onClick={() => addToCart(product)}
-                  className="w-full bg-primary hover:bg-primary/90"
+                  className="w-full btn-primary text-white font-semibold"
                 >
                   <ShoppingCart className="h-4 w-4 mr-2" />
                   Add to Cart
