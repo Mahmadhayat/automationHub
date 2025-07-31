@@ -699,6 +699,119 @@ const Marketplace = () => {
         )}
       </main>
 
+      {/* Newsletter Section */}
+      <section className="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">Stay Updated with Latest Deals</h2>
+          <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+            Subscribe to our newsletter and never miss out on exclusive offers and new product launches
+          </p>
+          
+          <div className="flex max-w-md mx-auto">
+            <Input
+              placeholder="Enter your email address"
+              className="flex-1 bg-white/10 backdrop-blur-sm border-white/20 text-white placeholder:text-white/70"
+            />
+            <Button className="ml-2 bg-white text-blue-600 hover:bg-gray-100 font-semibold">
+              Subscribe
+            </Button>
+          </div>
+          
+          <div className="flex justify-center space-x-6 mt-8">
+            <div className="text-center">
+              <div className="text-2xl font-bold">50K+</div>
+              <div className="text-sm opacity-80">Happy Customers</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold">1000+</div>
+              <div className="text-sm opacity-80">Verified Sellers</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold">100K+</div>
+              <div className="text-sm opacity-80">Products</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
+                MarketPlace
+              </h3>
+              <p className="text-slate-300 mb-4">
+                Your trusted multi-vendor marketplace for quality products with secure cash on delivery.
+              </p>
+              <div className="flex space-x-4">
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                  <span className="text-xs">f</span>
+                </div>
+                <div className="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center">
+                  <span className="text-xs">t</span>
+                </div>
+                <div className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center">
+                  <span className="text-xs">ig</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-slate-300">
+                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Track Order</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Returns</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">For Sellers</h4>
+              <ul className="space-y-2 text-slate-300">
+                <li><a href="#" className="hover:text-white transition-colors">Sell on MarketPlace</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Seller Dashboard</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Seller Guidelines</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Fee Structure</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Seller Support</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Customer Service</h4>
+              <ul className="space-y-2 text-slate-300">
+                <li className="flex items-center">
+                  <span className="mr-2">📞</span> +1 (555) 123-4567
+                </li>
+                <li className="flex items-center">
+                  <span className="mr-2">✉️</span> support@marketplace.com
+                </li>
+                <li className="flex items-center">
+                  <span className="mr-2">💬</span> 24/7 Live Chat
+                </li>
+                <li className="flex items-center">
+                  <span className="mr-2">🕒</span> Mon-Sun: 9AM-10PM
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p className="text-slate-400 text-sm">
+              © 2024 MarketPlace. All rights reserved.
+            </p>
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              <a href="#" className="text-slate-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+              <a href="#" className="text-slate-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+              <a href="#" className="text-slate-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
       {/* Auth Modal */}
       {showAuthModal && (
         <AuthModal
