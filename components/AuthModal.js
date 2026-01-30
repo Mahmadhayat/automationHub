@@ -109,6 +109,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             variant="ghost"
             size="sm"
             onClick={onClose}
+            aria-label="Close modal"
             className="absolute right-2 top-2"
           >
             <X className="h-4 w-4" />
