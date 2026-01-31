@@ -299,6 +299,7 @@ const Marketplace = () => {
                   placeholder="Search products or sellers..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
+                  aria-label="Search products or sellers"
                   className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg"
                 />
               </div>
@@ -311,6 +312,7 @@ const Marketplace = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsOpen(true)}
+                aria-label={`Open shopping cart, ${getCartItemsCount()} items`}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
               >
                 <ShoppingCart className="h-4 w-4 md:mr-2" />
@@ -354,6 +356,7 @@ const Marketplace = () => {
                 placeholder="Search products or sellers..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search products or sellers"
                 className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg w-full"
               />
             </div>
@@ -477,6 +480,7 @@ const Marketplace = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label="Add to wishlist"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
@@ -518,6 +522,7 @@ const Marketplace = () => {
                 <CardFooter className="p-3 md:p-4 pt-0">
                   <Button
                     onClick={() => addToCart(product)}
+                    aria-label={`Add ${product.name} to cart`}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
@@ -648,6 +653,7 @@ const Marketplace = () => {
                   <Button
                     variant="outline"
                     size="sm"
+                    aria-label="Add to wishlist"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
@@ -702,6 +708,7 @@ const Marketplace = () => {
               <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
                   onClick={() => addToCart(product)}
+                  aria-label={`Add ${product.name} to cart`}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
@@ -737,6 +744,7 @@ const Marketplace = () => {
           <div className="flex max-w-md mx-auto">
             <Input
               placeholder="Enter your email address"
+              aria-label="Newsletter email address"
               className="flex-1 bg-white/10 backdrop-blur-sm border-white/20 text-white placeholder:text-white/70"
             />
             <Button className="ml-2 bg-white text-blue-600 hover:bg-gray-100 font-semibold">
