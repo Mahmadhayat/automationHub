@@ -582,12 +582,12 @@ const Marketplace = () => {
         </div>
       </section>
 
-      {/* Today's Deals */}
+      {/* Today&apos;s Deals */}
       <section className="py-16 bg-gradient-to-r from-red-500 to-pink-600 text-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Today's Hot Deals</h2>
-            <p className="text-xl opacity-90">Limited time offers - Don't miss out!</p>
+            <h2 className="text-4xl font-bold mb-4">Today&apos;s Hot Deals</h2>
+            <p className="text-xl opacity-90">Limited time offers - Don&apos;t miss out!</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -720,7 +720,7 @@ const Marketplace = () => {
                 <Search className="h-10 w-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-slate-800 mb-2">No products found</h3>
-              <p className="text-slate-600">Try adjusting your search or filters to find what you're looking for.</p>
+              <p className="text-slate-600">Try adjusting your search or filters to find what you&apos;re looking for.</p>
             </div>
           </div>
         )}
