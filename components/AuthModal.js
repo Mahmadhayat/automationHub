@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -10,6 +11,7 @@ import { X, User, Store, Shield } from 'lucide-react'
 
 const AuthModal = ({ isOpen, onClose, type, userType }) => {
   const { login, signup } = useAuth()
+  const id = useId()
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -38,6 +40,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
       if (type === 'signup') {
         if (formData.password !== formData.confirmPassword) {
           setError('Passwords do not match')
+          toast.error('Passwords do not match. Please try again.')
           setLoading(false)
           return
         }
@@ -48,7 +51,8 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
           role: userType
         }
         
-        signup(userData)
+        await signup(userData)
+        toast.success(`Welcome to MarketPlace, ${userData.name}!`)
       } else {
         // For demo purposes, create some default accounts
         const demoAccounts = {
@@ -58,7 +62,8 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
         }
         
         if (demoAccounts[formData.email]) {
-          login(demoAccounts[formData.email])
+          await login(demoAccounts[formData.email])
+          toast.success(`Welcome back, ${demoAccounts[formData.email].name}!`)
         } else {
           // For any other email, create a new user with the specified role
           const userData = {
@@ -66,13 +71,15 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             name: formData.name || formData.email.split('@')[0],
             role: userType
           }
-          login(userData)
+          await login(userData)
+          toast.success(`Logged in as ${userData.name}`)
         }
       }
       
       onClose()
     } catch (err) {
       setError('Authentication failed. Please try again.')
+      toast.error('Authentication failed. Please check your credentials.')
     } finally {
       setLoading(false)
     }
@@ -110,6 +117,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             size="sm"
             onClick={onClose}
             className="absolute right-2 top-2"
+            aria-label="Close modal"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -133,10 +141,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <label htmlFor={`${id}-name`} className="block text-sm font-medium text-charcoal mb-1">
                   Full Name
                 </label>
                 <Input
+                  id={`${id}-name`}
                   type="text"
                   name="name"
                   value={formData.name}
@@ -148,10 +157,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             )}
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <label htmlFor={`${id}-email`} className="block text-sm font-medium text-charcoal mb-1">
                 Email Address
               </label>
               <Input
+                id={`${id}-email`}
                 type="email"
                 name="email"
                 value={formData.email}
@@ -162,10 +172,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <label htmlFor={`${id}-password`} className="block text-sm font-medium text-charcoal mb-1">
                 Password
               </label>
               <Input
+                id={`${id}-password`}
                 type="password"
                 name="password"
                 value={formData.password}
@@ -177,10 +188,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <label htmlFor={`${id}-confirmPassword`} className="block text-sm font-medium text-charcoal mb-1">
                   Confirm Password
                 </label>
                 <Input
+                  id={`${id}-confirmPassword`}
                   type="password"
                   name="confirmPassword"
                   value={formData.confirmPassword}
