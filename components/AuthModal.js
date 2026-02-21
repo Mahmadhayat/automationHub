@@ -1,14 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { X, User, Store, Shield } from 'lucide-react'
 
 const AuthModal = ({ isOpen, onClose, type, userType }) => {
+  const nameId = useId(), emailId = useId(), passwordId = useId(), confirmPasswordId = useId()
   const { login, signup } = useAuth()
   const [formData, setFormData] = useState({
     email: '',
@@ -110,6 +112,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             size="sm"
             onClick={onClose}
             className="absolute right-2 top-2"
+            aria-label="Close authentication modal"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -133,10 +136,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <Label htmlFor={nameId} className="block text-sm font-medium text-charcoal mb-1">
                   Full Name
-                </label>
+                </Label>
                 <Input
+                  id={nameId}
                   type="text"
                   name="name"
                   value={formData.name}
@@ -148,10 +152,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             )}
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <Label htmlFor={emailId} className="block text-sm font-medium text-charcoal mb-1">
                 Email Address
-              </label>
+              </Label>
               <Input
+                id={emailId}
                 type="email"
                 name="email"
                 value={formData.email}
@@ -162,10 +167,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <Label htmlFor={passwordId} className="block text-sm font-medium text-charcoal mb-1">
                 Password
-              </label>
+              </Label>
               <Input
+                id={passwordId}
                 type="password"
                 name="password"
                 value={formData.password}
@@ -177,10 +183,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <Label htmlFor={confirmPasswordId} className="block text-sm font-medium text-charcoal mb-1">
                   Confirm Password
-                </label>
+                </Label>
                 <Input
+                  id={confirmPasswordId}
                   type="password"
                   name="confirmPassword"
                   value={formData.confirmPassword}
