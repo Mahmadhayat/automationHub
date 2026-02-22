@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { toast } from 'sonner'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { Button } from '@/components/ui/button'
@@ -478,6 +479,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to wishlist`}
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -517,7 +519,10 @@ const Marketplace = () => {
                 
                 <CardFooter className="p-3 md:p-4 pt-0">
                   <Button
-                    onClick={() => addToCart(product)}
+                    onClick={() => {
+                      addToCart(product)
+                      toast.success(`${product.name} added to cart`)
+                    }}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
@@ -649,6 +654,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to wishlist`}
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
@@ -701,7 +707,10 @@ const Marketplace = () => {
               
               <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
-                  onClick={() => addToCart(product)}
+                  onClick={() => {
+                    addToCart(product)
+                    toast.success(`${product.name} added to cart`)
+                  }}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
@@ -739,7 +748,10 @@ const Marketplace = () => {
               placeholder="Enter your email address"
               className="flex-1 bg-white/10 backdrop-blur-sm border-white/20 text-white placeholder:text-white/70"
             />
-            <Button className="ml-2 bg-white text-blue-600 hover:bg-gray-100 font-semibold">
+            <Button
+              onClick={() => toast.info("Thank you for subscribing to our newsletter!")}
+              className="ml-2 bg-white text-blue-600 hover:bg-gray-100 font-semibold"
+            >
               Subscribe
             </Button>
           </div>
