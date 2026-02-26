@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Button } from '@/components/ui/button'
+import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -92,6 +93,7 @@ const SellerDashboard = () => {
       const updatedProducts = products.filter(p => p.id !== productId)
       setProducts(updatedProducts)
       localStorage.setItem(`seller_products_${user.id}`, JSON.stringify(updatedProducts))
+      toast.success('Product deleted successfully')
     }
   }
 
@@ -332,6 +334,7 @@ const SellerDashboard = () => {
                     size="sm"
                     onClick={() => handleDeleteProduct(product.id)}
                     className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white"
+                    aria-label={`Delete ${product.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
