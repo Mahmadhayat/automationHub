@@ -110,6 +110,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             size="sm"
             onClick={onClose}
             className="absolute right-2 top-2"
+            aria-label="Close"
           >
             <X className="h-4 w-4" />
           </Button>
