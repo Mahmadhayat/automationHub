@@ -1,0 +1,3 @@
+## 2024-05-15 - Improving Accessibility and Feedback with Toasts and ARIA Labels
+**Learning:** Browser `alert()` calls are disruptive to the user flow and lack visual consistency with modern UI frameworks. Additionally, icon-only buttons (like heart icons for wishlists or 'X' for closing modals) are inaccessible to screen reader users without explicit `aria-label` attributes.
+**Action:** Always prefer non-blocking toast notifications (e.g., `sonner`) for non-critical async feedback and ensure all interactive icons have descriptive `aria-label` attributes. In Next.js App Router, global providers like the `Toaster` should be placed in the root `layout.js`.
