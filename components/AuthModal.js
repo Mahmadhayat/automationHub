@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -38,6 +39,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
       if (type === 'signup') {
         if (formData.password !== formData.confirmPassword) {
           setError('Passwords do not match')
+          toast.error('Passwords do not match')
           setLoading(false)
           return
         }
@@ -49,6 +51,7 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
         }
         
         signup(userData)
+        toast.success(`Account created! Welcome, ${formData.name}!`)
       } else {
         // For demo purposes, create some default accounts
         const demoAccounts = {
@@ -57,22 +60,26 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
           'buyer@marketplace.com': { email: 'buyer@marketplace.com', name: 'Jane Buyer', role: 'buyer' }
         }
         
+        let loggedInUser;
         if (demoAccounts[formData.email]) {
-          login(demoAccounts[formData.email])
+          loggedInUser = demoAccounts[formData.email]
+          login(loggedInUser)
         } else {
           // For any other email, create a new user with the specified role
-          const userData = {
+          loggedInUser = {
             email: formData.email,
             name: formData.name || formData.email.split('@')[0],
             role: userType
           }
-          login(userData)
+          login(loggedInUser)
         }
+        toast.success(`Welcome back, ${loggedInUser.name}!`)
       }
       
       onClose()
     } catch (err) {
       setError('Authentication failed. Please try again.')
+      toast.error('Authentication failed. Please try again.')
     } finally {
       setLoading(false)
     }

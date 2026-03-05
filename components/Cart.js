@@ -1,6 +1,7 @@
 'use client'
 
 import { useCart } from '../context/CartContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -20,9 +21,14 @@ const Cart = () => {
   if (!isOpen) return null
 
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success('Order placed! Your items will be delivered with Cash on Delivery.')
     clearCart()
     setIsOpen(false)
+  }
+
+  const handleClearCart = () => {
+    clearCart()
+    toast.info('Cart cleared')
   }
 
   return (
@@ -131,7 +137,7 @@ const Cart = () => {
               </Button>
               <Button
                 variant="outline"
-                onClick={clearCart}
+                onClick={handleClearCart}
                 className="w-full border-primary text-primary hover:bg-primary hover:text-white"
               >
                 Clear Cart

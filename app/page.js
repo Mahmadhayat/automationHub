@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -235,8 +236,13 @@ const topSellers = [
 
 const Marketplace = () => {
   const { user } = useAuth()
-  const { addToCart, getCartItemsCount, setIsOpen } = useCart()
+  const { addToCart: addToCartContext, getCartItemsCount, setIsOpen } = useCart()
   const [showAuthModal, setShowAuthModal] = useState(false)
+
+  const addToCart = (product) => {
+    addToCartContext(product)
+    toast.success(`${product.name} added to cart!`)
+  }
   const [authType, setAuthType] = useState('login')
   const [userType, setUserType] = useState('buyer')
   const [searchTerm, setSearchTerm] = useState('')
