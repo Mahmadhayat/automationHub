@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Feedback Loop with Toast Notifications
+**Learning:** Replacing intrusive browser `alert()` calls and static error text with non-blocking toast notifications significantly improves the user flow. Toasts provide immediate, visible feedback for asynchronous operations (like "Add to Cart" or "Login") without requiring user interaction to dismiss, keeping them in the context of their current task.
+**Action:** Always check for existing notification libraries like `sonner` before implementing custom feedback mechanisms. Ensure the `Toaster` is placed at the root of the application to catch all events.
