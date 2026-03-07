@@ -8,6 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Search, ShoppingCart, User, Star, Filter, Heart } from 'lucide-react'
+import { toast } from 'sonner'
 import AuthModal from '../components/AuthModal'
 import Cart from '../components/Cart'
 import SellerDashboard from '../components/SellerDashboard'
@@ -235,7 +236,7 @@ const topSellers = [
 
 const Marketplace = () => {
   const { user } = useAuth()
-  const { addToCart, getCartItemsCount, setIsOpen } = useCart()
+  const { addToCart: addToCartRaw, getCartItemsCount, setIsOpen } = useCart()
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [authType, setAuthType] = useState('login')
   const [userType, setUserType] = useState('buyer')
@@ -244,6 +245,11 @@ const Marketplace = () => {
   const [filteredProducts, setFilteredProducts] = useState(mockProducts)
 
   const categories = ['All', 'Electronics', 'Fashion', 'Home & Kitchen', 'Sports & Fitness', 'Books & Media', 'Automotive', 'Health & Beauty', 'Toys & Games', 'Gifts']
+
+  const addToCart = (product) => {
+    addToCartRaw(product)
+    toast.success(`${product.name} added to cart`)
+  }
 
   useEffect(() => {
     let filtered = mockProducts
@@ -294,12 +300,13 @@ const Marketplace = () => {
             {/* Search Bar - Hidden on small screens, shown on md+ */}
             <div className="hidden md:flex flex-1 max-w-md mx-8">
               <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" aria-hidden="true" />
                 <Input
                   placeholder="Search products or sellers..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg"
+                  aria-label="Search products or sellers"
                 />
               </div>
             </div>
@@ -312,14 +319,15 @@ const Marketplace = () => {
                 size="sm"
                 onClick={() => setIsOpen(true)}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
+                aria-label={`Open shopping cart, ${getCartItemsCount()} items`}
               >
-                <ShoppingCart className="h-4 w-4 md:mr-2" />
+                <ShoppingCart className="h-4 w-4 md:mr-2" aria-hidden="true" />
                 <span className="hidden sm:inline">Cart</span> ({getCartItemsCount()})
               </Button>
 
               {user ? (
                 <div className="hidden md:flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg">
-                  <User className="h-4 w-4 text-blue-600" />
+                  <User className="h-4 w-4 text-blue-600" aria-hidden="true" />
                   <span className="text-slate-700 font-medium">{user.name}</span>
                 </div>
               ) : (
@@ -349,12 +357,13 @@ const Marketplace = () => {
           {/* Mobile Search Bar */}
           <div className="md:hidden mt-3">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" aria-hidden="true" />
               <Input
                 placeholder="Search products or sellers..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg w-full"
+                aria-label="Search products or sellers"
               />
             </div>
           </div>
@@ -478,8 +487,9 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to favorites`}
                     >
-                      <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
+                      <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" aria-hidden="true" />
                     </Button>
                   </div>
                 </CardHeader>
@@ -490,7 +500,7 @@ const Marketplace = () => {
                   </CardTitle>
                   
                   <div className="flex items-center mb-2">
-                    <Star className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" />
+                    <Star className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
                     <span className="text-xs md:text-sm text-slate-600 ml-1 font-medium">
                       {product.rating} ({product.reviews})
                     </span>
@@ -521,7 +531,7 @@ const Marketplace = () => {
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
-                    <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                    <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" aria-hidden="true" />
                     {product.inStock ? 'Add to Cart' : 'Out of Stock'}
                   </Button>
                 </CardFooter>
@@ -553,7 +563,7 @@ const Marketplace = () => {
                     />
                     {seller.verified && (
                       <div className="absolute -bottom-1 -right-1 bg-blue-500 text-white rounded-full p-1">
-                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       </div>
@@ -564,7 +574,7 @@ const Marketplace = () => {
                   <p className="text-sm text-slate-600 mb-3">{seller.description}</p>
                   
                   <div className="flex items-center justify-center mb-2">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
                     <span className="text-sm font-medium ml-1">{seller.rating}</span>
                   </div>
                   
@@ -615,7 +625,7 @@ const Marketplace = () => {
       {/* Category Filter */}
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="flex items-center space-x-3 md:space-x-4 overflow-x-auto bg-white/80 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-4 shadow-lg scrollbar-hide">
-          <Filter className="h-4 w-4 md:h-5 md:w-5 text-blue-600 flex-shrink-0" />
+          <Filter className="h-4 w-4 md:h-5 md:w-5 text-blue-600 flex-shrink-0" aria-hidden="true" />
           {categories.map(category => (
             <Button
               key={category}
@@ -649,8 +659,9 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to favorites`}
                   >
-                    <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
+                    <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" aria-hidden="true" />
                   </Button>
                   <div className="absolute bottom-2 md:bottom-3 left-2 md:left-3">
                     <Badge variant="secondary" className="bg-white/90 text-slate-700 shadow-md text-xs">
@@ -671,7 +682,7 @@ const Marketplace = () => {
                 
                 <div className="flex items-center mb-3">
                   <div className="flex items-center">
-                    <Star className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" />
+                    <Star className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
                     <span className="text-xs md:text-sm text-slate-600 ml-1 font-medium">
                       {product.rating} ({product.reviews} reviews)
                     </span>
@@ -705,7 +716,7 @@ const Marketplace = () => {
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
-                  <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-2" />
+                  <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-2" aria-hidden="true" />
                   {product.inStock ? 'Add to Cart' : 'Out of Stock'}
                 </Button>
               </CardFooter>
@@ -717,7 +728,7 @@ const Marketplace = () => {
           <div className="text-center py-16">
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 shadow-xl max-w-md mx-auto">
               <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Search className="h-10 w-10 text-white" />
+                <Search className="h-10 w-10 text-white" aria-hidden="true" />
               </div>
               <h3 className="text-2xl font-bold text-slate-800 mb-2">No products found</h3>
               <p className="text-slate-600">Try adjusting your search or filters to find what you're looking for.</p>
@@ -738,6 +749,7 @@ const Marketplace = () => {
             <Input
               placeholder="Enter your email address"
               className="flex-1 bg-white/10 backdrop-blur-sm border-white/20 text-white placeholder:text-white/70"
+              aria-label="Email address for newsletter"
             />
             <Button className="ml-2 bg-white text-blue-600 hover:bg-gray-100 font-semibold">
               Subscribe
@@ -773,15 +785,15 @@ const Marketplace = () => {
                 Your trusted multi-vendor marketplace for quality products with secure cash on delivery.
               </p>
               <div className="flex space-x-4">
-                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-                  <span className="text-xs">f</span>
-                </div>
-                <div className="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center">
-                  <span className="text-xs">t</span>
-                </div>
-                <div className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center">
-                  <span className="text-xs">ig</span>
-                </div>
+                <a href="#" className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Follow us on Facebook">
+                  <span className="text-xs" aria-hidden="true">f</span>
+                </a>
+                <a href="#" className="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Follow us on Twitter">
+                  <span className="text-xs" aria-hidden="true">t</span>
+                </a>
+                <a href="#" className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Follow us on Instagram">
+                  <span className="text-xs" aria-hidden="true">ig</span>
+                </a>
               </div>
             </div>
             
@@ -811,16 +823,16 @@ const Marketplace = () => {
               <h4 className="text-lg font-semibold mb-4">Customer Service</h4>
               <ul className="space-y-2 text-slate-300">
                 <li className="flex items-center">
-                  <span className="mr-2">📞</span> +1 (555) 123-4567
+                  <span className="mr-2" aria-hidden="true">📞</span> +1 (555) 123-4567
                 </li>
                 <li className="flex items-center">
-                  <span className="mr-2">✉️</span> support@marketplace.com
+                  <span className="mr-2" aria-hidden="true">✉️</span> support@marketplace.com
                 </li>
                 <li className="flex items-center">
-                  <span className="mr-2">💬</span> 24/7 Live Chat
+                  <span className="mr-2" aria-hidden="true">💬</span> 24/7 Live Chat
                 </li>
                 <li className="flex items-center">
-                  <span className="mr-2">🕒</span> Mon-Sun: 9AM-10PM
+                  <span className="mr-2" aria-hidden="true">🕒</span> Mon-Sun: 9AM-10PM
                 </li>
               </ul>
             </div>
