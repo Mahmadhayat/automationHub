@@ -1,6 +1,7 @@
 import './globals.css'
 import { AuthProvider } from '../context/AuthContext'
 import { CartProvider } from '../context/CartContext'
+import { Toaster } from '@/components/ui/sonner'
 
 export const metadata = {
   title: 'MarketPlace - Multi-Vendor E-commerce',
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <CartProvider>
             {children}
+            <Toaster />
           </CartProvider>
         </AuthProvider>
       </body>
