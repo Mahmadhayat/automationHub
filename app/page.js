@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -235,7 +236,12 @@ const topSellers = [
 
 const Marketplace = () => {
   const { user } = useAuth()
-  const { addToCart, getCartItemsCount, setIsOpen } = useCart()
+  const { addToCart: addToCartBase, getCartItemsCount, setIsOpen } = useCart()
+
+  const addToCart = (product) => {
+    addToCartBase(product)
+    toast.success(`${product.name} added to cart`)
+  }
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [authType, setAuthType] = useState('login')
   const [userType, setUserType] = useState('buyer')
@@ -478,6 +484,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to wishlist`}
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -649,6 +656,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to wishlist`}
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
