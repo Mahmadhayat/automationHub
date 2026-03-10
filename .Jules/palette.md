@@ -1,0 +1,3 @@
+## 2025-05-15 - Global Toast Integration & Accessibility
+**Learning:** In Next.js App Router projects, the root layout (`app/layout.js`) is the ideal location for global UI providers like `sonner`'s `Toaster`. This ensures consistent feedback across all client components. Additionally, ensuring that interactive components (like sidebars and modals) have clear ARIA labels for their close actions is critical for screen reader users who might otherwise only hear "button".
+**Action:** Always check for existing feedback libraries in `package.json` and ensure they are properly initialized in the root layout before use. Proactively add `aria-label` to icon-only buttons during UI audits.
