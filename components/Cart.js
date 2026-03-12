@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { X, Minus, Plus, ShoppingBag, Truck } from 'lucide-react'
+import { toast } from 'sonner'
 
 const Cart = () => {
   const { 
@@ -20,7 +21,9 @@ const Cart = () => {
   if (!isOpen) return null
 
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success('Order placed successfully!', {
+      description: 'Your items will be delivered with Cash on Delivery.'
+    })
     clearCart()
     setIsOpen(false)
   }
@@ -72,6 +75,7 @@ const Cart = () => {
                         size="sm"
                         onClick={() => removeFromCart(item.id)}
                         className="text-red-500 hover:text-red-700"
+                        aria-label={`Remove ${item.name} from cart`}
                       >
                         <X className="h-4 w-4" />
                       </Button>
@@ -84,10 +88,11 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="h-8 w-8 p-0 border-primary/20"
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           <Minus className="h-3 w-3" />
                         </Button>
-                        <span className="text-sm font-medium w-8 text-center">
+                        <span className="text-sm font-medium w-8 text-center" aria-live="polite">
                           {item.quantity}
                         </span>
                         <Button
@@ -95,6 +100,7 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="h-8 w-8 p-0 border-primary/20"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           <Plus className="h-3 w-3" />
                         </Button>
@@ -112,7 +118,7 @@ const Cart = () => {
 
         {cartItems.length > 0 && (
           <div className="border-t border-primary/20 p-4 space-y-4">
-            <div className="flex items-center justify-between text-lg font-semibold text-primary">
+            <div className="flex items-center justify-between text-lg font-semibold text-primary" aria-live="polite">
               <span>Total:</span>
               <span>${getCartTotal().toFixed(2)}</span>
             </div>
