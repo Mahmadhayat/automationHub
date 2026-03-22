@@ -1,0 +1,3 @@
+## 2025-05-24 - [Micro-UX improvements for Marketplace]
+**Learning:** Browser `alert()` calls are disruptive to the modern React user flow. Replacing them with non-blocking toast notifications (`sonner`) and adding descriptive `aria-label` attributes to icon-only buttons (Wishlist, Remove, Quantity controls) significantly improves both the perceived quality and the accessibility of the interface.
+**Action:** Always check for native `alert()` calls and icon-only buttons during initial exploration. Prefer `sonner` for integrated feedback and `aria-label` for screen reader support on non-text interactive elements.

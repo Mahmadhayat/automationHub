@@ -1,6 +1,7 @@
 'use client'
 
 import { useCart } from '../context/CartContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -20,7 +21,9 @@ const Cart = () => {
   if (!isOpen) return null
 
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success("Order placed successfully!", {
+      description: "Your items will be delivered with Cash on Delivery."
+    });
     clearCart()
     setIsOpen(false)
   }
@@ -33,7 +36,12 @@ const Cart = () => {
             <ShoppingBag className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-semibold text-primary">Shopping Cart</h2>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label="Close cart"
+            onClick={() => setIsOpen(false)}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -70,6 +78,7 @@ const Cart = () => {
                       <Button
                         variant="ghost"
                         size="sm"
+                        aria-label="Remove item"
                         onClick={() => removeFromCart(item.id)}
                         className="text-red-500 hover:text-red-700"
                       >
@@ -82,6 +91,7 @@ const Cart = () => {
                         <Button
                           variant="outline"
                           size="sm"
+                          aria-label="Decrease quantity"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="h-8 w-8 p-0 border-primary/20"
                         >
@@ -93,6 +103,7 @@ const Cart = () => {
                         <Button
                           variant="outline"
                           size="sm"
+                          aria-label="Increase quantity"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="h-8 w-8 p-0 border-primary/20"
                         >
