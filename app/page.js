@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -517,7 +518,12 @@ const Marketplace = () => {
                 
                 <CardFooter className="p-3 md:p-4 pt-0">
                   <Button
-                    onClick={() => addToCart(product)}
+                    onClick={() => {
+                      addToCart(product)
+                      toast.success('Added to cart', {
+                        description: product.name
+                      })
+                    }}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
@@ -701,7 +707,12 @@ const Marketplace = () => {
               
               <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
-                  onClick={() => addToCart(product)}
+                  onClick={() => {
+                    addToCart(product)
+                    toast.success('Added to cart', {
+                      description: product.name
+                    })
+                  }}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
