@@ -8,6 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Search, ShoppingCart, User, Star, Filter, Heart } from 'lucide-react'
+import { toast } from 'sonner'
 import AuthModal from '../components/AuthModal'
 import Cart from '../components/Cart'
 import SellerDashboard from '../components/SellerDashboard'
@@ -261,6 +262,13 @@ const Marketplace = () => {
 
     setFilteredProducts(filtered)
   }, [searchTerm, selectedCategory])
+
+  const handleAddToCart = (product) => {
+    addToCart(product)
+    toast.success(`${product.name} added to cart`, {
+      description: "You can view and manage your items in the cart sidebar.",
+    })
+  }
 
   const handleAuth = (type, role) => {
     setAuthType(type)
@@ -517,7 +525,7 @@ const Marketplace = () => {
                 
                 <CardFooter className="p-3 md:p-4 pt-0">
                   <Button
-                    onClick={() => addToCart(product)}
+                    onClick={() => handleAddToCart(product)}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
@@ -701,7 +709,7 @@ const Marketplace = () => {
               
               <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
-                  onClick={() => addToCart(product)}
+                  onClick={() => handleAddToCart(product)}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
