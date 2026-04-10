@@ -1,0 +1,3 @@
+## 2026-04-10 - Enhancing Feedback and Accessibility in Shopping Cart
+**Learning:** Browser `alert()` calls disrupt the user flow and feel unpolished in modern web applications. Replacing them with non-blocking toast notifications improves the "feel" of the app. Additionally, icon-only buttons in interactive components like carts are often missing ARIA labels, making them inaccessible to screen reader users.
+**Action:** Always check for browser `alert()` usage and replace with `sonner` toasts. Ensure every icon-only button has a descriptive `aria-label`, using dynamic values (e.g., product names) when possible to provide specific context.
