@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { X, Minus, Plus, ShoppingBag, Truck } from 'lucide-react'
+import { toast } from 'sonner'
 
 const Cart = () => {
   const { 
@@ -20,7 +21,9 @@ const Cart = () => {
   if (!isOpen) return null
 
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success('Order placed!', {
+      description: 'Your items will be delivered with Cash on Delivery.',
+    })
     clearCart()
     setIsOpen(false)
   }
