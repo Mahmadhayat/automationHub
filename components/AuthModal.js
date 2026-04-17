@@ -1,14 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { X, User, Store, Shield } from 'lucide-react'
+import { toast } from 'sonner'
 
 const AuthModal = ({ isOpen, onClose, type, userType }) => {
+  const nameId = useId(), emailId = useId(), passwordId = useId(), confirmPasswordId = useId()
   const { login, signup } = useAuth()
   const [formData, setFormData] = useState({
     email: '',
@@ -49,6 +51,9 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
         }
         
         signup(userData)
+        toast.success('Account created!', {
+          description: 'You can now start shopping or selling.'
+        })
       } else {
         // For demo purposes, create some default accounts
         const demoAccounts = {
@@ -59,6 +64,9 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
         
         if (demoAccounts[formData.email]) {
           login(demoAccounts[formData.email])
+          toast.success('Welcome back!', {
+            description: `Logged in as ${demoAccounts[formData.email].name}`
+          })
         } else {
           // For any other email, create a new user with the specified role
           const userData = {
@@ -67,6 +75,9 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             role: userType
           }
           login(userData)
+          toast.success('Welcome back!', {
+            description: `Logged in as ${userData.name}`
+          })
         }
       }
       
@@ -133,10 +144,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <label htmlFor={nameId} className="block text-sm font-medium text-charcoal mb-1">
                   Full Name
                 </label>
                 <Input
+                  id={nameId}
                   type="text"
                   name="name"
                   value={formData.name}
@@ -148,10 +160,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             )}
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <label htmlFor={emailId} className="block text-sm font-medium text-charcoal mb-1">
                 Email Address
               </label>
               <Input
+                id={emailId}
                 type="email"
                 name="email"
                 value={formData.email}
@@ -162,10 +175,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <label htmlFor={passwordId} className="block text-sm font-medium text-charcoal mb-1">
                 Password
               </label>
               <Input
+                id={passwordId}
                 type="password"
                 name="password"
                 value={formData.password}
@@ -177,10 +191,11 @@ const AuthModal = ({ isOpen, onClose, type, userType }) => {
             
             {type === 'signup' && (
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-1">
+                <label htmlFor={confirmPasswordId} className="block text-sm font-medium text-charcoal mb-1">
                   Confirm Password
                 </label>
                 <Input
+                  id={confirmPasswordId}
                   type="password"
                   name="confirmPassword"
                   value={formData.confirmPassword}
