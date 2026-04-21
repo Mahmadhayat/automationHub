@@ -1,0 +1,3 @@
+## 2026-04-21 - [Feedback Loops & A11y Hygiene]
+**Learning:** In icon-heavy marketplaces, users often lack immediate confirmation of background actions (like 'Add to Cart'). Simultaneously, the prevalence of icon-only buttons for management (Remove, Quantity) creates a "blind spot" for screen readers. Replacing browser alerts with non-blocking toasts while systematically adding ARIA labels significantly reduces cognitive load and improves inclusivity.
+**Action:** Always verify if a global notification system is integrated in `layout.js` before implementing UI feedback, and ensure all `lucide-react` icons in buttons have accompanying `aria-label` descriptors.
