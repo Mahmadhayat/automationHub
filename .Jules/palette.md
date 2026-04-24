@@ -1,0 +1,3 @@
+## 2026-04-24 - [Enhancing Feedback and Accessibility with Sonner and ARIA]
+**Learning:** Replaced browser-blocking alerts with non-blocking toast notifications (using sonner) to improve user flow. Added specific ARIA labels to icon-only buttons and aria-live regions to ensure that dynamic updates (like cart quantities and totals) are announced to screen readers, which is crucial for an accessible e-commerce experience.
+**Action:** Always prefer non-blocking feedback mechanisms like toasts over alerts. Ensure every interactive icon has an aria-label and dynamic content is wrapped in aria-live regions.
