@@ -8,6 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Search, ShoppingCart, User, Star, Filter, Heart } from 'lucide-react'
+import { toast } from 'sonner'
 import AuthModal from '../components/AuthModal'
 import Cart from '../components/Cart'
 import SellerDashboard from '../components/SellerDashboard'
@@ -235,13 +236,20 @@ const topSellers = [
 
 const Marketplace = () => {
   const { user } = useAuth()
-  const { addToCart, getCartItemsCount, setIsOpen } = useCart()
+  const { addToCart: addToCartBase, getCartItemsCount, setIsOpen } = useCart()
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [authType, setAuthType] = useState('login')
   const [userType, setUserType] = useState('buyer')
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [filteredProducts, setFilteredProducts] = useState(mockProducts)
+
+  const addToCart = (product) => {
+    addToCartBase(product)
+    toast.success('Added to cart', {
+      description: `${product.name} has been added to your shopping cart.`
+    })
+  }
 
   const categories = ['All', 'Electronics', 'Fashion', 'Home & Kitchen', 'Sports & Fitness', 'Books & Media', 'Automotive', 'Health & Beauty', 'Toys & Games', 'Gifts']
 
@@ -312,6 +320,7 @@ const Marketplace = () => {
                 size="sm"
                 onClick={() => setIsOpen(true)}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
+                aria-label={`Open shopping cart, ${getCartItemsCount()} items`}
               >
                 <ShoppingCart className="h-4 w-4 md:mr-2" />
                 <span className="hidden sm:inline">Cart</span> ({getCartItemsCount()})
@@ -478,6 +487,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to wishlist`}
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -649,6 +659,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to wishlist`}
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
