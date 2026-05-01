@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect } from 'react'
+import { toast } from 'sonner'
 
 const CartContext = createContext()
 
@@ -30,6 +31,14 @@ export const CartProvider = ({ children }) => {
   }, [cartItems])
 
   const addToCart = (product) => {
+    const isExisting = cartItems.some(item => item.id === product.id)
+
+    if (isExisting) {
+      toast.success(`Increased ${product.name} quantity`)
+    } else {
+      toast.success(`${product.name} added to cart`)
+    }
+
     setCartItems(prev => {
       const existingItem = prev.find(item => item.id === product.id)
       if (existingItem) {
