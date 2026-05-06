@@ -1,0 +1,3 @@
+## 2026-05-06 - [Global Feedback & Cart Accessibility]
+**Learning:** Replaced silent "Add to Cart" actions and blocking browser alerts with non-blocking, informative toast notifications using `sonner`. This provides immediate, non-disruptive feedback that confirms user intent. Also improved cart accessibility by adding ARIA labels to icon-only buttons and `aria-live` regions to dynamic quantity updates, ensuring a better experience for screen reader users.
+**Action:** Always prefer non-blocking notifications over browser `alert()` for success/info messages. Ensure all icon-only interactive elements in sidebars/modals have descriptive `aria-label` attributes and dynamic content uses `aria-live` where appropriate.
