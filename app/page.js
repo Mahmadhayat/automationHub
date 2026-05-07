@@ -312,9 +312,10 @@ const Marketplace = () => {
                 size="sm"
                 onClick={() => setIsOpen(true)}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
+                aria-label={`Open shopping cart, ${getCartItemsCount()} ${getCartItemsCount() === 1 ? 'item' : 'items'} in cart`}
               >
                 <ShoppingCart className="h-4 w-4 md:mr-2" />
-                <span className="hidden sm:inline">Cart</span> ({getCartItemsCount()})
+                <span className="hidden sm:inline">Cart</span> (<span aria-live="polite">{getCartItemsCount()}</span>)
               </Button>
 
               {user ? (
