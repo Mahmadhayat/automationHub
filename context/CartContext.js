@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect } from 'react'
+import { toast } from 'sonner'
 
 const CartContext = createContext()
 
@@ -30,9 +31,18 @@ export const CartProvider = ({ children }) => {
   }, [cartItems])
 
   const addToCart = (product) => {
+    const existingItem = cartItems.find(item => item.id === product.id)
+    if (existingItem) {
+      toast.success(`Increased quantity of ${product.name}`, {
+        description: `Total: ${existingItem.quantity + 1} items`
+      })
+    } else {
+      toast.success(`Added ${product.name} to cart`)
+    }
+
     setCartItems(prev => {
-      const existingItem = prev.find(item => item.id === product.id)
-      if (existingItem) {
+      const existing = prev.find(item => item.id === product.id)
+      if (existing) {
         return prev.map(item =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
@@ -52,6 +62,15 @@ export const CartProvider = ({ children }) => {
       removeFromCart(productId)
       return
     }
+
+    const item = cartItems.find(i => i.id === productId)
+    if (item) {
+      const message = quantity > item.quantity ? 'Increased' : 'Decreased'
+      toast.success(`${message} quantity of ${item.name}`, {
+        description: `Total: ${quantity} items`
+      })
+    }
+
     setCartItems(prev =>
       prev.map(item =>
         item.id === productId ? { ...item, quantity } : item
