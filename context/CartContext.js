@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect } from 'react'
+import { toast } from 'sonner'
 
 const CartContext = createContext()
 
@@ -41,10 +42,15 @@ export const CartProvider = ({ children }) => {
       }
       return [...prev, { ...product, quantity: 1 }]
     })
+    toast.success(`Added ${product.name} to cart`)
   }
 
   const removeFromCart = (productId) => {
+    const itemToRemove = cartItems.find(item => item.id === productId)
     setCartItems(prev => prev.filter(item => item.id !== productId))
+    if (itemToRemove) {
+      toast.success(`Removed ${itemToRemove.name} from cart`)
+    }
   }
 
   const updateQuantity = (productId, quantity) => {
