@@ -1,0 +1,3 @@
+## 2026-05-11 - Global Toast Feedback & PR Hygiene
+**Learning:** Integrating a global notification system (`sonner`) significantly improves user feedback by replacing blocking browser alerts with non-intrusive, styled toasts. However, environment-specific constraints (like `packageManager` enforcement) can lead to "PR pollution" (lockfiles, log files) if not managed carefully. Always revert environment hacks and cleanup temporary artifacts before submission to maintain a clean "micro-UX" focus.
+**Action:** Use global providers for feedback loops and perform a final `git status` audit to strip away any non-essential configuration changes or log files before staging.
