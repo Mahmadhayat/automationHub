@@ -1,0 +1,3 @@
+## 2026-05-13 - [Modernizing Feedback and Accessibility]
+**Learning:** Standard browser `alert()` calls are disruptive to the user flow and lack the aesthetic cohesion of modern UI frameworks. Transitioning to non-blocking toast notifications (like `sonner`) improves perceived performance and delight. Additionally, interactive elements like "Remove" buttons and quantity adjusters must have explicit ARIA labels to ensure screen reader users have the same context as visual users.
+**Action:** Always prefer non-blocking notifications for non-critical feedback and ensure all icon-only buttons have descriptive `aria-label` attributes.
