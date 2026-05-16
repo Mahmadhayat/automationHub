@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { X, Minus, Plus, ShoppingBag, Truck } from 'lucide-react'
+import { toast } from 'sonner'
 
 const Cart = () => {
   const { 
@@ -20,7 +21,9 @@ const Cart = () => {
   if (!isOpen) return null
 
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success('Order placed successfully!', {
+      description: 'Your items will be delivered with Cash on Delivery.',
+    })
     clearCart()
     setIsOpen(false)
   }
@@ -33,7 +36,7 @@ const Cart = () => {
             <ShoppingBag className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-semibold text-primary">Shopping Cart</h2>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
+          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)} aria-label="Close cart">
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -71,6 +74,7 @@ const Cart = () => {
                         variant="ghost"
                         size="sm"
                         onClick={() => removeFromCart(item.id)}
+                        aria-label={`Remove ${item.name} from cart`}
                         className="text-red-500 hover:text-red-700"
                       >
                         <X className="h-4 w-4" />
@@ -83,17 +87,19 @@ const Cart = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          aria-label={`Decrease quantity of ${item.name}`}
                           className="h-8 w-8 p-0 border-primary/20"
                         >
                           <Minus className="h-3 w-3" />
                         </Button>
-                        <span className="text-sm font-medium w-8 text-center">
+                        <span className="text-sm font-medium w-8 text-center" aria-live="polite">
                           {item.quantity}
                         </span>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          aria-label={`Increase quantity of ${item.name}`}
                           className="h-8 w-8 p-0 border-primary/20"
                         >
                           <Plus className="h-3 w-3" />
