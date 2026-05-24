@@ -478,6 +478,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to wishlist`}
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -520,6 +521,7 @@ const Marketplace = () => {
                     onClick={() => addToCart(product)}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
+                    aria-label={product.inStock ? `Add ${product.name} to cart` : `${product.name} is out of stock`}
                   >
                     <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
                     {product.inStock ? 'Add to Cart' : 'Out of Stock'}
@@ -649,6 +651,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to wishlist`}
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
@@ -704,6 +707,7 @@ const Marketplace = () => {
                   onClick={() => addToCart(product)}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
+                  aria-label={product.inStock ? `Add ${product.name} to cart` : `${product.name} is out of stock`}
                 >
                   <ShoppingCart className="h-3 w-3 md:h-4 md:w-4 mr-2" />
                   {product.inStock ? 'Add to Cart' : 'Out of Stock'}
