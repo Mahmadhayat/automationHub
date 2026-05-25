@@ -1,0 +1,3 @@
+## 2026-05-25 - Enhanced Cart UX & Accessibility
+**Learning:** Replacing blocking browser `alert()` calls with non-blocking `sonner` toasts improves user flow and delight. In a shopping cart context, providing immediate feedback for "Add to Cart" actions is crucial for user confidence. Accessibility for icon-only buttons (like quantity controls and wishlist hearts) requires descriptive `aria-label` attributes to ensure screen reader users can navigate the commerce flow independently.
+**Action:** Always prefer `sonner` for transactional feedback and ensure all icon-only buttons have meaningful `aria-label` values. Use `aria-live="polite"` for dynamic status updates like item counts.
