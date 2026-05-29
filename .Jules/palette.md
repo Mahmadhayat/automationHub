@@ -1,0 +1,3 @@
+## 2026-05-29 - Accessible Cart Feedback
+**Learning:** Using `aria-live="polite"` and `role="status"` on dynamic UI elements like cart quantities ensures that screen reader users receive immediate confirmation of their actions without having to manually refocus the element. Additionally, replacing blocking browser `alert()` calls with non-blocking toasts preserves user flow and provides a more modern, cohesive experience.
+**Action:** Always pair interactive quantity controls with an `aria-live` region for the current value, and prioritize library-based notifications over native browser alerts for critical but non-modal feedback.
