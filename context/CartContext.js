@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect } from 'react'
+import { toast } from 'sonner'
 
 const CartContext = createContext()
 
@@ -40,6 +41,9 @@ export const CartProvider = ({ children }) => {
         )
       }
       return [...prev, { ...product, quantity: 1 }]
+    })
+    toast.success(`${product.name} added to cart`, {
+      description: 'You can view your items in the shopping cart.'
     })
   }
 
