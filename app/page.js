@@ -312,6 +312,7 @@ const Marketplace = () => {
                 size="sm"
                 onClick={() => setIsOpen(true)}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
+                aria-label={`Open shopping cart, ${getCartItemsCount()} ${getCartItemsCount() === 1 ? 'item' : 'items'} in cart`}
               >
                 <ShoppingCart className="h-4 w-4 md:mr-2" />
                 <span className="hidden sm:inline">Cart</span> ({getCartItemsCount()})
@@ -478,6 +479,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label={`Add ${product.name} to wishlist`}
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -649,6 +651,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label={`Add ${product.name} to wishlist`}
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
