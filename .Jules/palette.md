@@ -1,0 +1,3 @@
+## 2026-06-04 - Accessible and Responsive Cart Feedback
+**Learning:** In a fast-paced marketplace, users need immediate confirmation for actions like adding to cart or checkout. Standard browser alerts are disruptive and not accessible. Using non-blocking toast notifications (like `sonner`) combined with ARIA-live regions for quantity changes ensures both visual and screen-reader users are kept in the loop without breaking their flow.
+**Action:** Always prefer non-blocking `toast` notifications over `alert()` for success/feedback messages, and ensure dynamic values like cart totals or counts are wrapped in `aria-live="polite"` for screen readers.
