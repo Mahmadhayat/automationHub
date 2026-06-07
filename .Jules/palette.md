@@ -1,0 +1,3 @@
+## 2026-06-07 - Non-blocking Feedback and Accessibility
+**Learning:** Browser `alert()` calls disrupt the user flow and feel dated. Replacing them with non-blocking toast notifications (like Sonner) provides a much more pleasant and modern experience. Additionally, icon-only buttons are invisible to screen readers without `aria-label` attributes, which is a critical accessibility gap in many modern UIs.
+**Action:** Always prefer toast notifications for success/info messages. Ensure every icon-only button has a descriptive `aria-label`. Use `aria-live="polite"` for dynamic content that updates without a page refresh (like cart item counts or quantities).
