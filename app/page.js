@@ -297,6 +297,7 @@ const Marketplace = () => {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
                 <Input
                   placeholder="Search products or sellers..."
+                  aria-label="Search products or sellers"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg"
@@ -311,6 +312,7 @@ const Marketplace = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsOpen(true)}
+                aria-label={`Open cart, ${getCartItemsCount()} items`}
                 className="relative border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white shadow-lg bg-white/80 backdrop-blur-sm"
               >
                 <ShoppingCart className="h-4 w-4 md:mr-2" />
@@ -352,6 +354,7 @@ const Marketplace = () => {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
               <Input
                 placeholder="Search products or sellers..."
+                aria-label="Search products or sellers"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 border-blue-200 focus:border-blue-500 bg-white/80 backdrop-blur-sm shadow-lg w-full"
@@ -477,6 +480,7 @@ const Marketplace = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label={`Add ${product.name} to wishlist`}
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
@@ -648,6 +652,7 @@ const Marketplace = () => {
                   <Button
                     variant="outline"
                     size="sm"
+                    aria-label={`Add ${product.name} to wishlist`}
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
