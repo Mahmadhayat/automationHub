@@ -2,9 +2,15 @@
 
 import { useCart } from '../context/CartContext'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
 import { X, Minus, Plus, ShoppingBag, Truck } from 'lucide-react'
+import { toast } from 'sonner'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
 
 const Cart = () => {
   const { 
@@ -17,26 +23,21 @@ const Cart = () => {
     setIsOpen 
   } = useCart()
 
-  if (!isOpen) return null
-
   const handleCheckout = () => {
-    alert('Order placed! Your items will be delivered with Cash on Delivery.')
+    toast.success('Order placed! Your items will be delivered with Cash on Delivery.')
     clearCart()
     setIsOpen(false)
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-end z-50">
-      <div className="bg-white h-full w-full max-w-md flex flex-col shadow-xl">
-        <div className="flex items-center justify-between p-4 border-b border-primary/20">
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetContent className="flex flex-col p-0 h-full sm:max-w-md">
+        <SheetHeader className="p-4 border-b border-primary/20">
           <div className="flex items-center space-x-2">
             <ShoppingBag className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-semibold text-primary">Shopping Cart</h2>
+            <SheetTitle className="text-lg font-semibold text-primary">Shopping Cart</SheetTitle>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
+        </SheetHeader>
 
         <div className="flex-1 overflow-y-auto p-4">
           {cartItems.length === 0 ? (
@@ -72,6 +73,7 @@ const Cart = () => {
                         size="sm"
                         onClick={() => removeFromCart(item.id)}
                         className="text-red-500 hover:text-red-700"
+                        aria-label={`Remove ${item.name} from cart`}
                       >
                         <X className="h-4 w-4" />
                       </Button>
@@ -84,10 +86,15 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="h-8 w-8 p-0 border-primary/20"
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           <Minus className="h-3 w-3" />
                         </Button>
-                        <span className="text-sm font-medium w-8 text-center">
+                        <span
+                          className="text-sm font-medium w-8 text-center"
+                          aria-live="polite"
+                          role="status"
+                        >
                           {item.quantity}
                         </span>
                         <Button
@@ -95,6 +102,7 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="h-8 w-8 p-0 border-primary/20"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           <Plus className="h-3 w-3" />
                         </Button>
@@ -139,8 +147,8 @@ const Cart = () => {
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }
 
