@@ -33,7 +33,7 @@ const Cart = () => {
             <ShoppingBag className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-semibold text-primary">Shopping Cart</h2>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
+          <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)} aria-label="Close cart">
             <X className="h-4 w-4" />
           </Button>
         </div>
