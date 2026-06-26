@@ -1,0 +1,3 @@
+## 2025-01-24 - Accessible Feedback Pattern
+**Learning:** Browser `alert()` calls are disruptive and inaccessible. Using non-blocking toasts (like `sonner`) provides a better UX by confirming actions without breaking the user's flow. Additionally, icon-only buttons require descriptive `aria-label` attributes to be usable by screen reader users, and dynamic content like cart counts should use `aria-live` or descriptive labels to ensure updates are announced.
+**Action:** Always replace `alert()` with toast notifications. Audit icon buttons for `aria-label` and use `aria-live="polite"` for dynamic status text.
