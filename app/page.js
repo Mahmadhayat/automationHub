@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { toast } from 'sonner'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { Button } from '@/components/ui/button'
@@ -477,6 +478,8 @@ const Marketplace = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label="Add to wishlist"
+                      onClick={() => toast.success(`${product.name} added to wishlist`)}
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
@@ -517,7 +520,10 @@ const Marketplace = () => {
                 
                 <CardFooter className="p-3 md:p-4 pt-0">
                   <Button
-                    onClick={() => addToCart(product)}
+                    onClick={() => {
+                      addToCart(product);
+                      toast.success(`${product.name} added to cart`);
+                    }}
                     className="w-full btn-primary text-white font-semibold text-xs md:text-sm"
                     disabled={!product.inStock}
                   >
@@ -648,6 +654,8 @@ const Marketplace = () => {
                   <Button
                     variant="outline"
                     size="sm"
+                    aria-label="Add to wishlist"
+                    onClick={() => toast.success(`${product.name} added to wishlist`)}
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
@@ -701,7 +709,10 @@ const Marketplace = () => {
               
               <CardFooter className="p-4 md:p-6 pt-0">
                 <Button
-                  onClick={() => addToCart(product)}
+                  onClick={() => {
+                    addToCart(product);
+                    toast.success(`${product.name} added to cart`);
+                  }}
                   className="w-full btn-primary text-white font-semibold text-sm md:text-base"
                   disabled={!product.inStock}
                 >
