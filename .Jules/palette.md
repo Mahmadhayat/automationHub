@@ -1,0 +1,3 @@
+## 2025-01-24 - [Accessible Cart & Form Patterns]
+**Learning:** In multi-vendor marketplaces, dynamic UI elements like cart toggles with item counts require specific ARIA handling (e.g., dynamic aria-labels and aria-live) to bridge the gap between visual state and screen reader perception. Additionally, modal-based auth forms often overlook basic label-input associations (id/htmlFor), which is critical for accessibility.
+**Action:** Always verify that interactive icons with dynamic status have corresponding ARIA updates, and ensure every form input in dialogs has a programmatic label association.
