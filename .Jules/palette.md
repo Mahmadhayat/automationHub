@@ -1,0 +1,3 @@
+## 2025-05-14 - Strengthening Feedback and Form Accessibility
+**Learning:** In headless or AJAX-heavy marketplaces, non-blocking visual feedback (toasts) combined with semantic status updates (aria-live) is critical to bridge the gap between user actions and background state changes, especially when those changes occur in collapsed sidebars or background contexts.
+**Action:** Always verify if a global notification provider (like sonner) is active in the root layout before implementing async UI feedback, and ensure icon-only triggers have dynamic ARIA labels that reflect the current application state (e.g., item counts).
