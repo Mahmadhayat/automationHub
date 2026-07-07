@@ -478,6 +478,7 @@ const Marketplace = () => {
                       variant="outline"
                       size="sm"
                       className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                      aria-label="Add to wishlist"
                     >
                       <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                     </Button>
@@ -649,6 +650,7 @@ const Marketplace = () => {
                     variant="outline"
                     size="sm"
                     className="absolute top-2 md:top-3 right-2 md:right-3 bg-white/90 hover:bg-white border-none shadow-lg backdrop-blur-sm p-1.5 md:p-2"
+                    aria-label="Add to wishlist"
                   >
                     <Heart className="h-3 w-3 md:h-4 md:w-4 text-red-400" />
                   </Button>
